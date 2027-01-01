@@ -41,6 +41,9 @@ func locate(_ root: Element) -> Element? {
     return nil
 }
 final class Reader {
+    var previousSelection = [Element]()
+    var previousLine:Element?
+    var lastIndex = -1
     var area: Element?
     var pid: pid_t = 0
     var retry = Date.distantPast
@@ -67,12 +70,21 @@ final class Reader {
         guard let a = area else { return ("","请打开音乐的歌词面板") }
         let rows = children(a)
         if rows.isEmpty { area = nil; return ("","等待歌词") }
-        var selected = children(a,"AXSelectedChildren")
+        var selected = rows.filter(active)
         if selected.isEmpty {
-            selected = rows.filter(active)
+            selected = children(a,"AXSelectedChildren")
         }
         if selected.isEmpty {
             selected = rows.flatMap { children($0).prefix(2) }.filter(active)
+        }
+        // Music can leave the opening row selected while a second row advances.
+        let changes = selected.filter { !previousSelection.contains($0) }
+        let choice = changes.last ?? previousLine.flatMap { selected.contains($0) ? $0 : nil } ?? selected.last
+        previousSelection = selected
+        previousLine = choice
+        selected = choice.map {[$0]} ?? []
+        if diagnostics,let row = selected.first,let index = rows.firstIndex(of:row), index != lastIndex {
+            lastIndex = index; trace("official row=\(index)")
         }
         var result = [String]()
         for row in selected.prefix(1) {
@@ -98,6 +110,18 @@ final class Overlay: NSObject, NSApplicationDelegate {
     let status = NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
     let info = NSMenuItem(title:"正在连接音乐",action:nil,keyEquivalent:"")
     let reader = Reader()
+    let mini = Mini()
+    let hideItem = NSMenuItem(title:"自动隐藏迷你播放器",action:#selector(toggleMini),keyEquivalent:"")
+    var stopSignal: DispatchSourceSignal?
+    @objc func toggleMini(){
+        mini.enabled.toggle()
+        UserDefaults.standard.set(mini.enabled,forKey:"hideMini")
+        hideItem.state = mini.enabled ? .on : .off
+        if !mini.enabled { mini.restore() }
+        mini.next = .distantPast
+        mini.scan()
+    }
+    func applicationWillTerminate(_ n:Notification){mini.restore()}
     var busy = false
     var last = ""
     let gripWindow = NSPanel(contentRect:NSRect(x:0,y:0,width:66,height:28),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
@@ -143,6 +167,15 @@ final class Overlay: NSObject, NSApplicationDelegate {
         let m = NSMenu()
         m.addItem(info)
         m.addItem(.separator())
+        hideItem.target = self
+        hideItem.toolTip = "将迷你播放器收至屏幕边角。点击音符按钮恢复原位。"
+        mini.button.target = self; mini.button.action = #selector(toggleMini)
+        hideItem.state = mini.enabled ? .on : .off
+        m.addItem(hideItem)
+        signal(SIGTERM,SIG_IGN)
+        stopSignal = DispatchSource.makeSignalSource(signal:SIGTERM,queue:.main)
+        stopSignal?.setEventHandler { NSApp.terminate(nil) }
+        stopSignal?.resume()
         addStyles(m)
         for (id,name) in choices {
             if id == "off" { languages.addItem(.separator()) }
@@ -167,13 +200,19 @@ final class Overlay: NSObject, NSApplicationDelegate {
     @objc func moveLine(){ anchor = nil; UserDefaults.standard.removeObject(forKey:"centerPoint"); above.toggle(); redraw() }
     func tick(){
         guard !busy else { return }
+        mini.scan()
         busy = true
         DispatchQueue.global(qos:.userInitiated).async { [self] in
             let (line,msg) = reader.poll()
             DispatchQueue.main.async { [self] in
                 busy = false
+                let msg = mini.enabled && !mini.status.isEmpty ? msg + " · " + mini.status : msg
+                if info.title != msg {trace(msg)}
                 if info.title != msg { info.title = msg; status.button?.toolTip = msg }
-                if line != last { last = line; render(line) }
+                if line != last {
+                    last = line; render(line)
+                    if diagnostics {trace("parked=\(mini.parked != nil) musicHidden=\(NSRunningApplication.runningApplications(withBundleIdentifier:"com.apple.Music").first?.isHidden == true) visible=\(panel.isVisible) matches=\(!line.isEmpty && line.components(separatedBy:.newlines).contains(labels[1].stringValue))")}
+                }
             }
         }
     }

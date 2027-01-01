@@ -3,9 +3,9 @@
 <key>CFBundleName</key><string>GlassLine</string>
 <key>CFBundleIdentifier</key><string>local.glassline.music</string>
 <key>CFBundleExecutable</key><string>GlassLine</string>
-<key>CFBundleVersion</key><string>6</string>
-<key>CFBundleShortVersionString</key><string>2.4</string>
+<key>CFBundleVersion</key><string>7</string>
+<key>CFBundleShortVersionString</key><string>2.5</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSUIElement</key><true/>
-<key>NSAccessibilityUsageDescription</key><string>读取音乐 App 歌词面板选中的当前行，在透明窗口中显示。</string>
+<key>NSAccessibilityUsageDescription</key><string>自动隐藏或恢复迷你播放器，并读取音乐 App 歌词面板选中的当前行，在透明窗口中显示。</string>
 </dict></plist>

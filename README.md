@@ -1,4 +1,4 @@
-<h1 align="center">GlassLine</h1>
+<h1 align="center">GlassLine 2.5</h1>
 
 <p align="center">
   <a href="https://github.com/qingquan63/GlassLine/releases/latest/download/GlassLine.dmg"><img src="docs/download-en.svg" width="248" alt="Download latest DMG"></a>
@@ -15,10 +15,19 @@
 
 GlassLine displays Apple Music lyrics in a transparent desktop overlay. Chinese lyrics appear in their original script. Other languages can show pronunciation, the original line, and a translation.
 
+### MiniPlayer auto-hide in 2.5
+
+Open **Window → MiniPlayer** in Music and turn on **Lyrics**. GlassLine moves the MiniPlayer to a screen corner and leaves a small music note in its place. The lyrics panel stays active so the overlay can keep up with playback.
+
+- Click the note to restore the window and pause auto-hide. Select **♫ 词 → 自动隐藏迷你播放器** to enable it again.
+- Keep the lyrics panel open. Hiding Music with ⌘H or minimizing the window may stop updates. Auto-hide pauses in full screen and may be unavailable with some display layouts.
+
+[2.5 release notes and checksum](https://github.com/qingquan63/GlassLine/releases/tag/v2.5)
+
 ### Install and use
 
 1. [Download the latest DMG](https://github.com/qingquan63/GlassLine/releases/latest/download/GlassLine.dmg) for Apple silicon Macs running macOS 27.4 or later. The app is ad hoc signed and has not been notarized by Apple. macOS may block the first launch.
-2. Open the DMG, drag GlassLine to Applications, eject the disk image, and launch GlassLine from Applications. When prompted, limit access to the Music app.
+2. Quit any older copy before upgrading. Open the DMG, drag GlassLine to Applications, eject the disk image, and launch GlassLine from Applications. When prompted, limit access to the Music app.
 3. Open the lyrics panel in Music or its MiniPlayer. Keep the panel open while playing a song with synced lyrics. Other windows can cover it. Minimizing or closing it may interrupt syncing.
 
 Use **♫ 词** in the menu bar to choose a style (歌词样式), text size (字号), or translation language (翻译为). The default is Simplified Chinese. Hover near the center of the lyrics and drag the dotted handle to reposition the overlay. GlassLine remembers your preferences.
@@ -33,7 +42,20 @@ The code is licensed under [MIT](LICENSE). The bundled pronunciation dictionary 
 
 ## 中文
 
-打开 DMG，把 GlassLine 拖到「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包采用本地临时签名，未经 Apple 公证，macOS 可能会阻止首次打开。
+[下载最新版 DMG](https://github.com/qingquan63/GlassLine/releases/latest/download/GlassLine.dmg) · [2.5 版本说明与校验值](https://github.com/qingquan63/GlassLine/releases/tag/v2.5)
+
+GlassLine 在桌面上透明显示 Apple Music 的同步歌词。中文只显示原文，外语可同时显示发音、原文和译文。
+
+### 2.5 新功能 · 自动隐藏迷你播放器
+
+在「音乐」中选择「窗口 → 迷你播放器」，打开歌词。GlassLine 默认会把迷你播放器收至屏幕角落，只留一个小音符，让官方歌词面板继续更新。
+
+- 点击小音符即可恢复窗口并暂停自动隐藏。要重新开启，请勾选「♫ 词 → 自动隐藏迷你播放器」。
+- 保持歌词面板开启。手动最小化窗口或用 ⌘H 隐藏整个「音乐」应用可能导致歌词停止更新。全屏时自动隐藏会暂停，部分显示器布局可能限制窗口移动。
+
+### 安装
+
+安装包适用于搭载 Apple 芯片、运行 macOS 27.4 或更高版本的 Mac。升级前请退出旧版。打开 DMG，把 GlassLine 拖到「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包采用本地临时签名，未经 Apple 公证，macOS 可能会阻止首次打开。
 
 Apple Music 的 macOS 桌面歌词工具。中文只显示原文，外语可同时显示发音、原文和离线译文。
 
