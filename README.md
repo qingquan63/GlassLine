@@ -1,10 +1,25 @@
-# GlassLine
+<h1 align="center">GlassLine</h1>
+
+<p align="center">
+  <a href="https://github.com/qingquan63/GlassLine/releases/latest/download/GlassLine.dmg"><img src="docs/download-zh.svg" width="248" alt="下载最新版 DMG"></a>
+  &nbsp;
+  <a href="https://github.com/qingquan63/GlassLine/releases/latest/download/GlassLine.dmg"><img src="docs/download-en.svg" width="248" alt="Download latest DMG"></a>
+</p>
+
+<p align="center">
+  <strong>Apple 芯片 Mac · Apple silicon · macOS 27.4+</strong><br>
+  <a href="#中文">中文</a> · <a href="#english">English</a> · <a href="https://github.com/qingquan63/GlassLine/releases/latest">版本说明 / Release notes</a>
+</p>
+
+## 中文
+
+打开 DMG，把 GlassLine 拖到「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包采用本地临时签名，未经 Apple 公证，macOS 可能会阻止首次打开。
 
 Apple Music 的 macOS 桌面歌词工具。中文只显示原文，外语可同时显示发音、原文和离线译文。
 
 ![六种歌词样式的中外文示例](docs/styles.png)
 
-## 快速开始
+## 从源码构建
 
 使用 macOS 27.3 或更高版本，并安装包含相应 SDK 的 Xcode 命令行工具。在源码目录运行以下命令。
 
@@ -34,3 +49,23 @@ open ./GlassLine.app
 用 macOS 27.3 或更新 SDK，在本地非云同步目录运行 `./build.sh`。检查离线语言功能可运行 `./GlassLine.app/Contents/MacOS/GlassLine --test`。重新签名可能需要重新授权。程序代码采用 MIT 许可。Resources 中的 CMUdict 数据取自 cmudict 1.1.3，许可见 CMUdict-LICENSE。项目许可不包含歌曲和歌词。
 
 技术参考 [NotchLyrics](https://github.com/Tiger0821/notch-lyrics) 的辅助功能说明和 [CMUdict](https://github.com/cmusphinx/cmudict)。
+
+## English
+
+GlassLine displays Apple Music lyrics in a transparent desktop overlay. Chinese lyrics appear in their original script. Other languages can show pronunciation, the original line, and a translation.
+
+### Install and use
+
+1. [Download the latest DMG](https://github.com/qingquan63/GlassLine/releases/latest/download/GlassLine.dmg) for Apple silicon Macs running macOS 27.4 or later. The app is ad hoc signed and has not been notarized by Apple. macOS may block the first launch.
+2. Open the DMG, drag GlassLine to Applications, eject the disk image, and launch GlassLine from Applications. When prompted, limit access to the Music app.
+3. Open the lyrics panel in Music or its MiniPlayer. Keep the panel open while playing a song with synced lyrics. Other windows can cover it. Minimizing or closing it may interrupt syncing.
+
+Use **♫ 词** in the menu bar to choose a style (歌词样式), text size (字号), or translation language (翻译为). The default is Simplified Chinese. Hover near the center of the lyrics and drag the dotted handle to reposition the overlay. GlassLine remembers your preferences.
+
+GlassLine reads the current line from Music through macOS Accessibility. It uses available annotations first, then local pronunciation tools and installed Apple Translation language packs. Short lines and mixed languages may be misidentified. GlassLine does not save lyrics, search external lyric sites, or require screen recording.
+
+### Build and license
+
+Use the macOS 27.3 SDK or later. Run `./build.sh` in the source directory and launch `./GlassLine.app`. Run `./GlassLine.app/Contents/MacOS/GlassLine --test` to check language support. Rebuilding may require granting access again.
+
+The code is licensed under [MIT](LICENSE). The bundled pronunciation dictionary has its own [CMUdict license](Resources/CMUdict-LICENSE). Neither license covers music or lyrics.
